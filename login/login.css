@@ -1,0 +1,250 @@
+@import url("../shared/common.css");
+
+/* ==========================================================================
+   CleanRide Login & Registration Styles
+   ========================================================================== */
+
+.login-screen {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f3f7f7;
+}
+
+.login-art {
+    background: #143c54;
+    color: white;
+    padding: 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-art:after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(147, 213, 214, .2);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -150px;
+    box-shadow:
+        0 0 0 45px rgba(147, 213, 214, .05),
+        0 0 0 90px rgba(147, 213, 214, .04);
+}
+
+.login-copy {
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+    margin: auto 0;
+}
+
+.login-copy h1 {
+    font: 800 clamp(36px, 5vw, 60px) Manrope, sans-serif;
+    letter-spacing: -2px;
+    line-height: 1.04;
+    margin: 0 0 16px;
+}
+
+.login-copy p {
+    line-height: 1.7;
+    color: #bad1d9;
+    max-width: 400px;
+}
+
+.login-points {
+    display: flex;
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+    color: #b8d0d9;
+    font-size: 11px;
+}
+
+.login-panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    background: #0f2c3f;
+}
+
+.login-panel-video {
+    position: absolute;
+    inset: -16px;
+    width: calc(100% + 32px);
+    height: calc(100% + 32px);
+    object-fit: cover;
+    filter: blur(4px);
+    transform: scale(1.03);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.login-panel-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 38, 55, 0.34);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.login-box {
+    position: relative;
+    z-index: 2;
+    width: min(420px, 100%);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 22px 54px rgba(10, 30, 44, 0.34);
+}
+
+.login-box h2 {
+    font: 800 28px Manrope, sans-serif;
+    margin: 0 0 7px;
+    letter-spacing: -.8px;
+    color: var(--ink);
+}
+
+.login-box > p {
+    color: #3f5868;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0 0 23px;
+}
+
+.login-box .field label {
+    color: #17334a;
+}
+
+.login-box .input {
+    background: #ffffff;
+    border-color: #c5d7de;
+}
+
+.login-box .btn-primary {
+    box-shadow: 0 8px 20px rgba(24, 121, 165, 0.28);
+}
+
+/* LOGIN TABS */
+
+.login-tabs {
+    display: flex;
+    background: #e7eff1;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.login-tabs button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    padding: 9px;
+    border-radius: 7px;
+    color: #6c818e;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background .15s, color .15s;
+}
+
+.login-tabs button.active {
+    background: white;
+    color: #245e73;
+    box-shadow: 0 2px 7px rgba(25, 63, 80, .07);
+}
+
+/* ADMIN 4-DIGIT VERIFICATION CODE STYLES */
+.admin-code-box {
+    background: #ffffff;
+    border: 1px solid #d0e0e5;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(20, 60, 84, 0.06);
+    margin-top: 10px;
+    text-align: center;
+}
+
+.admin-code-shield {
+    width: 48px;
+    height: 48px;
+    background: #e2f2f4;
+    color: #143c54;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.code-input-wrapper {
+    margin: 18px 0;
+}
+
+.pin-input {
+    width: 100%;
+    max-width: 240px;
+    height: 54px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 14px;
+    padding-left: 20px;
+    border: 2px solid #5ab7bb;
+    border-radius: 10px;
+    background: #f7fbfc;
+    color: #143c54;
+    transition: all 0.2s ease;
+}
+
+.pin-input:focus {
+    border-color: #143c54;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(90, 183, 187, 0.25);
+    outline: none;
+}
+
+.code-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 720px) {
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .login-art {
+        min-height: 220px;
+        padding: 24px;
+    }
+
+    .login-copy {
+        margin: 16px 0;
+    }
+
+    .login-copy h1 {
+        font-size: 32px;
+    }
+
+    .login-points {
+        display: none;
+    }
+
+    .login-panel {
+        padding: 27px 20px 38px;
+    }
+}
