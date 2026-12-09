@@ -15,11 +15,11 @@ from werkzeug.security import generate_password_hash, check_password_hash
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_USER = os.getenv("DB_USER", "root")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "")
+DB_HOST = os.getenv("DB_HOST", "sql12.freesqldatabase.com")
+DB_USER = os.getenv("DB_USER", "sql12842362")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "NWHesl1GMD")
 DB_NAME = os.getenv("DB_NAME", "cleanridedb")
-DB_PORT = int(os.getenv("DB_PORT", 3307))
+DB_PORT = int(os.getenv("DB_PORT", 3306))
 ADMIN_SECURITY_CODE = os.getenv("ADMIN_SECURITY_CODE", "2006")
 
 # 2. Custom JSON provider to serialize Decimal, Date, Datetime, and Time types from MySQL
